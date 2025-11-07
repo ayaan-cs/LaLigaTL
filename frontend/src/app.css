@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--laliga-primary: #ff6900;
+		--laliga-secondary: #1e1e1e;
+		--laliga-accent: #ffd700;
+	}
+
+	body {
+		@apply bg-base-100 text-base-content;
+	}
+}
+
+@layer components {
+	.btn-laliga {
+		@apply bg-laliga-primary hover:bg-orange-700 text-white font-bold py-2 px-4 rounded;
+	}
+
+	.card-laliga {
+		@apply bg-base-200 shadow-xl rounded-lg p-6 hover:shadow-2xl transition-shadow;
+	}
+
+	.gradient-laliga {
+		background: linear-gradient(135deg, #ff6900 0%, #ff8533 100%);
+	}
+
+	.team-badge {
+		@apply w-12 h-12 rounded-full object-cover shadow-md;
+	}
+
+	.stat-card {
+		@apply bg-gradient-to-br from-base-200 to-base-300 p-4 rounded-lg shadow-md;
+	}
+
+	.match-card {
+		@apply bg-base-200 rounded-lg p-4 shadow-md hover:shadow-xl transition-all;
+	}
+
+	.live-indicator {
+		@apply inline-block w-2 h-2 bg-red-500 rounded-full animate-pulse;
+	}
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	@apply bg-base-200;
+}
+
+::-webkit-scrollbar-thumb {
+	@apply bg-primary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	@apply bg-primary-focus;
+}
+
+/* Animations */
+@keyframes shimmer {
+	0% {
+		background-position: -1000px 0;
+	}
+	100% {
+		background-position: 1000px 0;
+	}
+}
+
+.shimmer {
+	animation: shimmer 2s infinite linear;
+	background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+	background-size: 1000px 100%;
+}
